@@ -1,0 +1,22 @@
+<script>
+        async function loadWeather() {
+            const lat = document.getElementById('lat').value;
+            const lon = document.getElementById('lon').value;
+            const res = await fetch(`/api/weather?lat=${lat}&lon=${lon}`);
+            const data = await res.json();
+
+            if (!res.ok) {
+                document.getElementById('current').innerText = 
+                    `Backend Error (${res.status}): ${data.error || data.message || 'Check terminal'}`;
+                return;
+            }
+
+            document.getElementById('current').innerText = 
+                `Temp: ${data.currentTemp}°C | Humidity: ${data.humidity}%`;
+
+            document.getElementById('forecast').innerHTML = data.forecast.map(d => 
+                `<div class="row"><span>${d.date}</span><span>Min: ${d.minTemp}°C / Max: ${d.maxTemp}°C</span></div>`
+            ).join('');
+        }
+        loadWeather();
+    </script>
